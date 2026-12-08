@@ -12,8 +12,9 @@ class RoundRobin(ServerSelectionStrategy):  # pylint: disable=too-few-public-met
         self.round_robin_idx = 0
 
     async def update_servers(self, servers: List[VLLMServer]) -> None:
-        self.round_robin_idx = 0
-        await super().update_servers(servers)
+        if servers != self.servers:
+            self.round_robin_idx = 0
+            await super().update_servers(servers)
 
     def choose_server(self) -> tuple[VLLMServer, None]:
         if self.servers:
