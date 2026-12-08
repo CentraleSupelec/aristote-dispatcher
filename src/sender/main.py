@@ -356,6 +356,7 @@ async def proxy(request: Request, call_next):
 
     return StreamingResponse(
         stream_and_accumulate_response(res, background_tasks, metric, stream),
+        status_code=res.status_code,
         headers=res.headers,
         background=background_tasks,
     )
