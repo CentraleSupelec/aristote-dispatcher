@@ -17,7 +17,7 @@ class LeastBusy(MetricsBasedStrategy):
     def tracker(self) -> MetricsTracker:
         return self._tracker
 
-    # This allows to setup the async monitoring task at instanciation time
+    # This allows setting up the async monitoring task at instantiation time
     @classmethod
     async def create(
         cls,
