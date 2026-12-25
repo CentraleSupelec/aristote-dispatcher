@@ -17,7 +17,7 @@ class MetricsTracker:
     ) -> None:
         self.urls = urls
         # The whole monitoring process only cares about urls, not complete server object,
-        # which are less handy to use as dictionnary keys (i.e to hash)
+        # which are less handy to use as dictionary keys (i.e. to hash)
         self.refresh_rate = refresh_rate
         self.refresh_count_per_window = refresh_count_per_window
         self.window_indexes: dict[str, int] = {url: 0 for url in self.urls}
